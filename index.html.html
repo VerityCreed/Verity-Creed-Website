@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verity Creed | Digital Growth Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--a:#E8590C;--ai:#C2410C;--soft:rgba(232,89,12,.08);--ink:#111418;--body:#5B6270;--mut:#6B7280;--line:#F0F1F4;--line2:#E3E6EB;--alt:#FAFBFC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--body);font-size:16px;line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-.025em}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:88px 0}
+.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{text-align:center;max-width:700px;margin:0 auto 52px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--ai);margin-bottom:10px}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:#39404C;background:#F3F4F6;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.h1{font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.lead{font-size:17px;margin-top:14px;text-wrap:pretty}
+.big{font-size:18px}
+.hl{color:#8B919B}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -14px rgba(16,24,40,.10);display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,box-shadow .25s ease}
+a.card:hover,.card.hov:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(16,24,40,.04),0 22px 40px -18px rgba(16,24,40,.18)}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--a);display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.ic svg{width:20px;height:20px}
+.ct{color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.cd{font-size:15px}
+.bl{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#39404C;padding:0;margin:0;list-style:none}
+.bl li{display:flex;gap:10px;align-items:baseline}
+.bl li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--a);flex:0 0 5px;transform:translateY(-2px)}
+.more{margin-top:auto;padding-top:8px;color:var(--ai);font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;padding:14px 22px;border-radius:10px;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600;font-size:15px;transition:filter .2s,transform .2s}
+.btn:hover{background:#2A2F36}
+.btn.ghost{background:#fff;border-color:var(--line2);color:var(--ink)}
+.btn.ghost:hover{background:#F3F4F6}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.white{background:#fff;color:var(--ink);border-color:var(--line2)}.btn.white:hover{background:#F3F4F6}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.center{text-align:center}
+.chip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#F3F4F6;color:var(--ink);font-size:14px;font-weight:500;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s}
+.chip:hover{background:#E9EBEE}
+.chip.on{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sample{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:#F3F4F6;padding:3px 8px;border-radius:6px}
+.metric{color:var(--ink);font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.split>*{flex:1 1 420px;min-width:0}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:18px}
+.crumb a{color:var(--ai);font-weight:500}
+.phero{padding:72px 0 64px;background:var(--alt);border-bottom:1px solid var(--line)}
+.prose{max-width:760px;margin:0 auto}
+.prose h2{font-size:26px;margin:36px 0 12px}
+.prose p{margin:0 0 16px;font-size:17px}
+.prose ul{margin:0 0 16px;padding-left:20px}
+.prose li{margin-bottom:6px}
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #EEF0F3}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo span{width:30px;height:30px;border-radius:8px;background:var(--a);display:inline-flex;align-items:center;justify-content:center}
+.nav{display:flex;gap:4px;font-size:15px;font-weight:500}
+.nav>div{position:relative}
+.nav a.nl{display:block;padding:10px 12px;border-radius:8px;color:#39404C}
+.nav a.nl:hover{background:#F3F4F6;color:var(--ink)}
+.nav a.nl.on{color:var(--ai);font-weight:600}
+.dd{position:absolute;top:100%;left:0;min-width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 48px -20px rgba(16,24,40,.25);padding:8px;display:none}
+.nav>div:hover .dd,.nav>div:focus-within .dd{display:block}
+.dd a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;color:var(--ink);font-weight:500}
+.dd a:hover{background:#F7F8FA}
+.dd .ic{width:34px;height:34px;flex-basis:34px;border-radius:9px}
+.dd .ic svg{width:16px;height:16px}
+.hcta{display:flex;gap:8px;align-items:center}
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+.mnav{display:none;border-top:1px solid var(--line);background:#fff;padding:12px 24px 20px}
+.mnav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:500}
+.mnav .btn{margin-top:14px;width:100%}
+.mnav.open{display:block}
+@media(max-width:960px){.nav,.hcta .ghost{display:none}.burger{display:inline-flex}}
+@media(max-width:520px){.hcta .btn{display:none}}
+/* footer */
+.ftr{border-top:1px solid #EEF0F3;padding:64px 0 40px;font-size:15px}
+.fgrid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.fcol{display:flex;flex-direction:column;gap:8px}
+.fcol b{color:var(--ink);font-weight:600;margin-bottom:4px}
+.fcol a:hover{color:var(--ai)}
+.fbot{display:flex;flex-wrap:wrap;gap:20px;margin-top:48px;padding-top:20px;border-top:1px solid #EEF0F3;font-size:13px;color:var(--mut)}
+.fbot a:hover{color:var(--ink)}
+/* hero demo */
+.demo{background:#fff;border:1px solid #EEF0F3;border-radius:18px;box-shadow:0 2px 4px rgba(16,24,40,.04),0 30px 60px -30px rgba(16,24,40,.22);overflow:hidden}
+.demo-top{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #EEF0F3;font-size:13px;color:var(--mut)}
+.demo-top span{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--a)}
+.demo-body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:18px;min-height:230px}
+.q{align-self:flex-end;max-width:82%;background:#F3F4F6;color:var(--ink);padding:12px 16px;border-radius:14px 14px 4px 14px;font-size:15px}
+.ans{color:var(--ink);font-size:15px;line-height:1.65}
+.ans b{background:var(--soft);color:var(--ai);padding:2px 8px;border-radius:6px;font-weight:600}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s ease both}
+.rise2{animation:rise .7s .15s ease both}
+/* calculator */
+.calc{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.calc .card{flex:1.2 1 420px;gap:24px;padding:32px}
+.sl{display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:15px;font-weight:500}
+.sl span{display:flex;justify-content:space-between}
+.sl b{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{width:100%;accent-color:var(--a);height:28px}
+.res{flex:1 1 360px;background:var(--ink);color:#C9CDD4;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.bar{height:10px;background:#262A31;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .4s ease}
+.rl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.gap{color:#fff;font-weight:800;font-size:clamp(38px,4.4vw,56px);line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:6px}
+/* steps */
+.num{width:36px;height:36px;border-radius:50%;background:#F3F4F6;border:1px solid var(--line2);color:var(--ink);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.when{font-size:13px;font-weight:600;color:var(--ai)}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--ink);font-size:17px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);color:var(--a);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;transition:transform .3s}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{padding:0 60px 22px 22px;font-size:15px}
+/* cta band + forms */
+.band{background:#F3F4F6;border:1px solid #E9EBEE;color:var(--ink);border-radius:24px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
+.band h2{font-weight:800;font-size:clamp(30px,3.8vw,48px);line-height:1.1;letter-spacing:-.03em}
+.form{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:18px;padding:24px;color:var(--ink);flex:1 1 360px}
+.form.boxed{border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -14px rgba(16,24,40,.10)}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:13px 14px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transparent}
+.form .err{color:#B42318;font-size:13px;display:none}
+.form.bad .err{display:block}
+.form .btn{width:100%;padding:15px}
+.small{font-size:13px;color:var(--mut)}
+.tick{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);color:var(--a);display:flex;align-items:center;justify-content:center}
+.row{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.stat{text-align:center;padding:8px}
+.stat b{display:block;color:var(--ink);font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;color:var(--ink);font-weight:600}
+.dark-card{background:var(--ink);color:#C9CDD4;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:24px;box-shadow:0 30px 60px -30px rgba(16,24,40,.35)}
+.word{font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.1;color:#fff}
+.word small{font-family:Inter,sans-serif;font-size:13px;color:#8B9099;font-style:italic}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+<div class="wrap">
+<a class="logo" href="#/"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l5 8 5-8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verity Creed</a>
+<nav class="nav" aria-label="Main" id="nav"></nav>
+<div class="hcta">
+<a class="btn ghost" href="#/contact/audit">Free SEO audit</a>
+<a class="btn" href="#/contact">Hire us</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<div class="mnav" id="mnav"></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="ftr"><div class="wrap" id="footer"></div></footer>
+
+<script>
+(function () {
+  var EMAIL = 'info@veritycreed.com';
+  var I = {
+    search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4',
+    ai: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18',
+    share: 'M18 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+    mega: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12',
+    target: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z',
+    monitor: 'M3 4h18v12H3zM8 20h8M12 16v4',
+    pen: 'M12 3l7 7-7 11-7-11zM12 3v8M9 10h6',
+    trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+    team: 'M9 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM3 20a6 6 0 0 1 12 0M17 8a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6',
+    chart: 'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6',
+    shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9c-4.6-1-8-4.5-8-9V6zM9 12l2 2 4-4',
+    bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+    cart: 'M3 4h2l2.4 11h10.2L20 8H6.2M9 20a1 1 0 1 0 0-2a1 1 0 1 0 0 2zM17 20a1 1 0 1 0 0-2a1 1 0 1 0 0 2z',
+    code: 'M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14',
+    heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+    home: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+    book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7',
+    plane: 'M3 13l7-2 4-8 2 1-2 8 6 3-1 2-7-1-3 5-2-1 1-5-5-1z',
+    eye: 'M2 12s3.5-7 10-7s10 7 10 7s-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+    mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+    chat: 'M4 5h16v11H9l-5 4z',
+    cal: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
+    check: 'M5 12l5 5L20 7',
+    user: 'M9 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM3 20a6 6 0 0 1 12 0M19 8v6M16 11h6'
+  };
+  function ic(name, cls) {
+    return '<span class="' + (cls || 'ic') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + I[name] + '"/></svg></span>';
+  }
+  function bl(items) { return '<ul class="bl">' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function head(eyebrow, title, hl, lead) {
+    return '<div class="head"><p class="eyebrow">' + eyebrow + '</p><h2 class="h2">' + title + ' <span class="hl">' + hl + '</span></h2>' + (lead ? '<p class="lead">' + lead + '</p>' : '') + '</div>';
+  }
+  function crumb(parts) {
+    return '<p class="crumb"><a href="#/">Home</a>' + parts.map(function (p) { return ' / ' + (p[1] ? '<a href="' + p[1] + '">' + p[0] + '</a>' : p[0]); }).join('') + '</p>';
+  }
+  function phero(parts, pill, title, hl, lead, btns) {
+    return '<section class="phero"><div class="wrap">' + crumb(parts) + '<div style="max-width:820px"><p class="pill">' + pill + '</p><h1 class="h1 rise">' + title + ' <span class="hl">' + hl + '</span></h1><p class="lead big rise2">' + lead + '</p>' + (btns || '') + '</div></div></section>';
+  }
+
+  /* ---------- DATA ---------- */
+  var SERVICES = [
+    { slug: 'search-ai-visibility', name: 'Search & AI Visibility', icon: 'search', short: 'Rank on Google and get named by ChatGPT, Gemini and Perplexity.',
+      intro: 'Your buyers search Google and ask AI assistants before they ever call you. We make sure you show up in both places, with a site search engines can read, content that answers real questions, and the authority that gets you recommended.',
+      subs: [
+        ['On-Page SEO', 'Titles, structure, content and internal links tuned for the searches that bring buyers.'],
+        ['Off-Page SEO & Link Building', 'Quality mentions and backlinks from sites that Google and AI models trust.'],
+        ['Technical SEO', 'Speed, crawlability, indexing and schema fixed so nothing holds your rankings back.'],
+        ['Local SEO', 'Google Business Profile, citations and reviews that win the map pack near you.'],
+        ['E-commerce SEO', 'Category and product pages built to rank and sell.'],
+        ['International / Global SEO', 'Multi-language and multi-country SEO with the right hreflang setup.'],
+        ['AEO: Answer Engine Optimisation', 'Content shaped to win featured answers and Google AI Overviews.'],
+        ['GEO: Generative Engine Optimisation', 'Get your brand named and cited by ChatGPT, Gemini and Perplexity.']
+      ],
+      outcomes: ['More organic traffic from buyers, not browsers', 'Your brand cited in AI answers for your category', 'Monthly ranking and AI visibility tracking'] },
+    { slug: 'social-media', name: 'Social Media', icon: 'share', short: 'Feeds that build trust and bring in DMs, not just likes.',
+      intro: 'People check your socials before they trust you. We build profiles, content and communities that make your brand look as good as it is, and turn followers into enquiries.',
+      subs: [
+        ['SMO: Social Media Optimisation', 'Profiles, bios, highlights and links set up to convert visitors.'],
+        ['Social Media Marketing', 'Content calendars, reels, carousels and campaigns made for each platform.'],
+        ['Influencer & UGC Marketing', 'Creators and real customer content that build trust fast.'],
+        ['Community Management', 'Replies, DMs and comments handled quickly and on brand.']
+      ],
+      outcomes: ['A consistent, recognisable brand presence', 'More DMs, enquiries and saves', 'Monthly content and engagement reports'] },
+    { slug: 'paid-media', name: 'Paid Media & Performance', icon: 'mega', short: 'Ads judged on cost per lead and return on spend.',
+      intro: 'Ad budgets disappear fast when campaigns chase clicks. We build paid media around the numbers that matter to you: cost per lead, cost per sale and return on ad spend.',
+      subs: [
+        ['Meta Ads (Facebook & Instagram)', 'Prospecting, retargeting and click-to-WhatsApp campaigns that fill your pipeline.'],
+        ['Google Ads', 'Search, Display, YouTube and Shopping campaigns that capture buyers with intent.'],
+        ['LinkedIn & Other Paid Channels', 'B2B targeting by role, company and industry, plus other channels where your buyers are.'],
+        ['Lead Generation Campaigns', 'Landing pages, forms and follow-up flows built to turn clicks into qualified leads.']
+      ],
+      outcomes: ['Lower cost per lead', 'Full-funnel tracking from click to sale', 'Weekly optimisation and reporting'] },
+    { slug: 'web', name: 'Website Design & Development', icon: 'monitor', short: 'Fast sites and stores built to turn visitors into buyers.',
+      intro: 'Your website is your best salesperson, or your biggest leak. We design and build fast, mobile-first sites and stores that look premium and convert.',
+      subs: [
+        ['Website Design & UI/UX', 'Clear layouts and journeys designed around what your buyers need to see.'],
+        ['Website Development', 'WordPress, Shopify and custom builds that are fast, secure and easy to update.'],
+        ['E-commerce Websites', 'Stores with smooth checkout, product pages that sell and the right integrations.'],
+        ['Website Maintenance & Support', 'Updates, backups, security and fixes handled for you.'],
+        ['Conversion Rate Optimisation (CRO)', 'Testing and tweaks that turn more of your existing traffic into customers.']
+      ],
+      outcomes: ['A site that loads fast on every phone', 'Higher enquiry and checkout rates', 'Built SEO-ready from day one'] },
+    { slug: 'branding-strategy', name: 'Branding & Strategy', icon: 'pen', short: 'Positioning and identity that make you the obvious choice.',
+      intro: 'Great marketing starts with knowing exactly who you are for and why you win. We help you sharpen your position, look the part and say it well.',
+      subs: [
+        ['Brand Strategy & Positioning', 'Who you serve, what you stand for and why buyers should pick you.'],
+        ['Logo & Brand Identity', 'Logo, colours, type and guidelines that work everywhere.'],
+        ['Digital Marketing Strategy & Consulting', 'A practical, channel-by-channel plan with budgets and targets.'],
+        ['Content Marketing & Copywriting', 'Website copy, blogs and campaigns written to persuade.']
+      ],
+      outcomes: ['A clear, ownable brand position', 'Consistent identity across every channel', 'A roadmap your team can act on'] },
+    { slug: 'more', name: 'More Growth Services', icon: 'trend', short: 'The extra levers that compound everything else.',
+      intro: 'Once the basics are working, these services add fuel: protecting your reputation, staying in touch with customers and selling on more channels.',
+      subs: [
+        ['Online Reputation Management', 'Review generation, monitoring and responses that protect your name.'],
+        ['Email & WhatsApp Marketing', 'Automated flows and broadcasts that bring customers back.'],
+        ['Video & Creative Production', 'Reels, ads and brand films made to stop the scroll.'],
+        ['Marketplace Management', 'Amazon and other marketplaces: listings, ads and account health.'],
+        ['Analytics & Reporting', 'Tracking set up properly and dashboards you can actually read.']
+      ],
+      outcomes: ['More repeat customers', 'A stronger online reputation', 'Clear data on what drives revenue'] }
+  ];
+  var HOME_SERVICES = [
+    { icon: 'search', t: 'SEO', d: 'Rank higher on Google with technical, on-page and off-page SEO.', b: ['Technical & on-page SEO', 'Local & e-commerce SEO', 'International SEO'], to: 'search-ai-visibility' },
+    { icon: 'ai', t: 'AEO & GEO', d: 'Get your brand named by ChatGPT, Gemini and AI Overviews.', b: ['Answer engine optimisation', 'Generative engine optimisation', 'AI visibility tracking'], to: 'search-ai-visibility' },
+    { icon: 'share', t: 'Social Media', d: 'Build a following that trusts you and turns into DMs.', b: ['Social media optimisation', 'Influencer & UGC', 'Community management'], to: 'social-media' },
+    { icon: 'mega', t: 'Meta Ads', d: 'Reach the right buyers on Facebook, Instagram and WhatsApp.', b: ['Facebook Ads', 'Instagram Ads', 'Click-to-WhatsApp Ads'], to: 'paid-media' },
+    { icon: 'target', t: 'Google Ads', d: 'Capture high-intent searches and turn clicks into customers.', b: ['Search & Shopping Ads', 'Display Ads', 'YouTube Ads'], to: 'paid-media' },
+    { icon: 'monitor', t: 'Website Design', d: 'Fast, responsive sites and stores built to convert.', b: ['WordPress & Shopify', 'Custom builds & UI/UX', 'Conversion optimisation'], to: 'web' },
+    { icon: 'pen', t: 'Branding & Strategy', d: 'Positioning and identity that make you the obvious choice.', b: ['Brand strategy', 'Logo & identity', 'Content & copywriting'], to: 'branding-strategy' },
+    { icon: 'trend', t: 'More Growth', d: 'The extra levers that compound everything else.', b: ['Reputation management', 'Email & WhatsApp marketing', 'Amazon & analytics'], to: 'more' }
+  ];
+  var INDUSTRIES = [
+    { slug: 'ecommerce-d2c', name: 'E-commerce & D2C', icon: 'cart', short: 'Grow sales, lower acquisition costs and build repeat customers.',
+      pains: ['Rising ad costs eating into margins', 'Product pages that get traffic but not sales', 'Customers who buy once and never return'],
+      plan: ['E-commerce SEO for categories and products', 'Meta and Google Shopping campaigns tuned for ROAS', 'Email and WhatsApp flows for repeat orders', 'CRO on product and checkout pages'] },
+    { slug: 'saas-technology', name: 'SaaS & Technology', icon: 'code', short: 'Fill your pipeline with qualified demos and trials.',
+      pains: ['Long sales cycles and thin pipelines', 'Competitors outranking you on key terms', 'Low trial-to-paid conversion'],
+      plan: ['SEO and AEO content for problem-aware buyers', 'LinkedIn and Google Ads for demo requests', 'GEO so AI tools recommend your product', 'Landing pages built for sign-ups'] },
+    { slug: 'healthcare', name: 'Healthcare', icon: 'heart', short: 'More patient enquiries, done responsibly.',
+      pains: ['Patients choosing nearby competitors on Google Maps', 'Few reviews or an outdated reputation', 'Appointment enquiries that never convert'],
+      plan: ['Local SEO and Google Business Profile', 'Review generation and reputation management', 'Compliant Meta and Google campaigns', 'Booking-focused website and WhatsApp flows'] },
+    { slug: 'real-estate', name: 'Real Estate', icon: 'home', short: 'Site visits and qualified buyer leads for every project.',
+      pains: ['Expensive leads that never visit the site', 'Projects that look the same as everyone else', 'Slow follow-up on enquiries'],
+      plan: ['Project launch campaigns on Meta and Google', 'Landing pages with virtual tours and clear pricing', 'Lead qualification and WhatsApp follow-up', 'Local SEO for every project location'] },
+    { slug: 'education', name: 'Education', icon: 'book', short: 'More admissions and enquiries every intake.',
+      pains: ['Admissions targets that keep moving up', 'Parents and students comparing many options', 'Seasonal spikes with no plan for the rest of the year'],
+      plan: ['Admission campaigns timed to each intake', 'SEO and AEO for course and program searches', 'Social content that shows campus life', 'Enquiry tracking from click to admission'] },
+    { slug: 'hospitality-travel', name: 'Hospitality & Travel', icon: 'plane', short: 'Fill rooms, tables and tours with direct bookings.',
+      pains: ['High commissions on booking platforms', 'Weak presence on Google Maps and reviews', 'Seasonal demand swings'],
+      plan: ['Direct booking campaigns on Google and Meta', 'Local SEO and review management', 'Reels and creator content that sell the experience', 'Email and WhatsApp offers for past guests'] }
+  ];
+  var WORK = [
+    { slug: 'd2c-skincare-seo', client: 'D2C skincare brand', ind: 'ecommerce-d2c', svc: 'search-ai-visibility', m: '+186%', ml: 'Organic traffic in 6 months', tags: 'SEO + AEO',
+      challenge: 'Strong products, but category pages sat on page three and AI assistants never mentioned the brand.',
+      did: ['Fixed technical issues slowing indexing', 'Rebuilt category pages around real buyer questions', 'Published answer-first guides for AEO and GEO'],
+      res: [['+186%', 'Organic traffic'], ['3.1×', 'Organic revenue'], ['12', 'Category terms on page one']] },
+    { slug: 'pune-realestate-ads', client: 'Real estate developer, Pune', ind: 'real-estate', svc: 'paid-media', m: '2.4×', ml: 'Qualified leads at 38% lower cost per lead', tags: 'Meta + Google Ads',
+      challenge: 'Plenty of leads on paper, but most never picked up the phone or visited the site.',
+      did: ['Rebuilt targeting around buyer intent and budget', 'Launched project landing pages with clear pricing', 'Added WhatsApp follow-up within five minutes'],
+      res: [['2.4×', 'Qualified leads'], ['-38%', 'Cost per lead'], ['+71%', 'Site visits booked']] },
+    { slug: 'dental-group-web', client: 'Multi-clinic dental group', ind: 'healthcare', svc: 'web', m: '+64%', ml: 'Online revenue after a site rebuild', tags: 'Website + CRO',
+      challenge: 'An old, slow website that patients left before booking.',
+      did: ['Designed a mobile-first site with one-tap booking', 'Added treatment pages with transparent pricing', 'Ran CRO tests on the booking flow'],
+      res: [['+64%', 'Online revenue'], ['2.2×', 'Booking rate'], ['1.4s', 'Average load time']] },
+    { slug: 'saas-pipeline', client: 'B2B SaaS platform', ind: 'saas-technology', svc: 'search-ai-visibility', m: '+142%', ml: 'Demo requests from organic search', tags: 'SEO + GEO',
+      challenge: 'Great product, invisible in search and absent from AI tool recommendations.',
+      did: ['Built a content hub around buyer problems', 'Earned mentions on trusted industry sites', 'Optimised comparison pages for AI answers'],
+      res: [['+142%', 'Organic demo requests'], ['4', 'AI assistants citing the brand'], ['-29%', 'Blended cost per demo']] },
+    { slug: 'edtech-admissions', client: 'Professional education institute', ind: 'education', svc: 'social-media', m: '+58%', ml: 'Admission enquiries in one intake', tags: 'Social + Meta Ads',
+      challenge: 'Enquiries came in a rush before each intake, then dried up.',
+      did: ['Created an always-on reels and student story plan', 'Ran intake campaigns with lead forms', 'Set up WhatsApp nurturing for undecided students'],
+      res: [['+58%', 'Admission enquiries'], ['2.7×', 'Instagram reach'], ['-24%', 'Cost per enquiry']] },
+    { slug: 'boutique-hotel-direct', client: 'Boutique hotel group', ind: 'hospitality-travel', svc: 'more', m: '+47%', ml: 'Direct bookings, fewer platform commissions', tags: 'Email + ORM',
+      challenge: 'Most bookings came through platforms that took a large cut.',
+      did: ['Launched a review generation program', 'Built email and WhatsApp offers for past guests', 'Ran Google Hotel and brand search campaigns'],
+      res: [['+47%', 'Direct bookings'], ['4.7★', 'Average review rating'], ['-31%', 'Commission spend']] }
+  ];
+  var POSTS = [
+    { slug: 'what-is-aeo', t: 'What is AEO, and why your brand needs it in 2026', cat: 'AI Search', mins: 5,
+      ex: 'Answer engine optimisation explained in plain language, with a simple checklist to get started.',
+      body: ['Search is changing. Instead of ten blue links, Google now shows AI Overviews, and millions of people ask ChatGPT or Gemini for recommendations directly. Answer Engine Optimisation, or AEO, is the work of making sure your brand is the answer those tools give.', 'The good news: AEO builds on solid SEO. Search engines and AI tools both reward pages that answer real questions clearly, come from a trusted source and are easy to read.', 'Start with three steps. List the questions your buyers actually ask. Write short, direct answers on your site, near the top of the page. Then add FAQ sections and schema so machines can understand them.', 'Track it like any other channel. Check which of your target questions show your brand in AI Overviews and assistant answers, and improve the pages that are not yet being picked up.'] },
+    { slug: 'geo-vs-seo', t: 'GEO vs SEO: how to get recommended by ChatGPT', cat: 'AI Search', mins: 6,
+      ex: 'Generative engine optimisation is the new layer on top of SEO. Here is how the two work together.',
+      body: ['SEO helps you rank on Google. GEO, Generative Engine Optimisation, helps you get named when someone asks an AI model for a recommendation. They overlap, but they are not the same.', 'AI models build their answers from sources they trust: well-known sites, reviews, comparison pages and clear brand information. If your brand is rarely mentioned outside your own website, models are less likely to recommend you.', 'A practical GEO plan has three parts: make your own site the clearest source of facts about your brand, earn mentions on trusted third-party sites, and publish comparison and buying-guide content that models can quote.', 'Do both. Strong SEO brings the traffic you can measure today, and GEO makes sure you are not left out as more buyers start their search with AI.'] },
+    { slug: 'website-leaking-leads', t: '5 signs your website is leaking leads', cat: 'Websites & CRO', mins: 4,
+      ex: 'Traffic is up but enquiries are flat? One of these five problems is usually the reason.',
+      body: ['1. It is slow on mobile. Most visitors are on phones, and every extra second of loading costs you enquiries.', '2. Visitors cannot tell what you do in five seconds. Your headline should say who you help and what changes for them.', '3. There is no clear next step. One obvious button, repeated down the page, beats five competing ones.', '4. Your forms ask for too much. Name, phone and one question is often enough to start the conversation.', '5. You are not tracking it. Without proper tracking you cannot see where people drop off, so you cannot fix it. Our free audit checks all five.'] }
+  ];
+  var FAQ_HOME = [
+    ['What are AEO and GEO, and do I need them?', 'They get your brand mentioned when people ask AI tools like ChatGPT, Gemini or Google’s AI Overviews for a recommendation. If your buyers research online, this is where search is heading.'],
+    ['How soon will I see results?', 'Paid campaigns can bring leads within days. SEO and AI visibility build over months and compound. Your growth plan spells out what to expect and when.'],
+    ['Do I have to sign a long contract?', 'No long lock-ins. We agree the term with you up front, and your plan spells out exactly what’s included.'],
+    ['Which industries do you work with?', 'E-commerce and D2C, SaaS and technology, healthcare, real estate, education, and hospitality and travel.'],
+    ['What’s in the free growth strategy?', 'A review of your search rankings, AI visibility, social presence, ads and website, and the three fixes we would make first.']
+  ];
+  var FAQ_MORE = [
+    ['How much do your services cost?', 'Every plan is built around your goals and budget. After the free audit we send a clear proposal with fixed monthly fees and no hidden costs.'],
+    ['Will I have a dedicated point of contact?', 'Yes. You get one strategist who owns your account and pulls in specialists for SEO, ads, social and web as needed.'],
+    ['How do you report results?', 'You get a live dashboard plus a short weekly note: what moved, what didn’t and what we are doing next.'],
+    ['Can you work with my in-house team?', 'Yes. We can run everything, or plug into your team and handle only the channels you need help with.']
+  ];
+  var ROLES = [
+    ['SEO & AEO Specialist', 'Full-time', 'Own rankings and AI visibility for a portfolio of client brands.'],
+    ['Performance Marketing Manager', 'Full-time', 'Plan, launch and scale Meta and Google campaigns against clear targets.'],
+    ['Social Media Executive', 'Full-time', 'Create content calendars, reels and community plans for growing brands.'],
+    ['Content Writer', 'Full-time or freelance', 'Write web copy, blogs and answer-first content that ranks and converts.']
+  ];
+  function svcBy(slug) { for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].slug === slug) return SERVICES[i]; }
+  function indBy(slug) { for (var i = 0; i < INDUSTRIES.length; i++) if (INDUSTRIES[i].slug === slug) return INDUSTRIES[i]; }
+
+  /* ---------- SHARED BLOCKS ---------- */
+  function svcCards() {
+    return '<div class="grid">' + HOME_SERVICES.map(function (s) {
+      return '<a class="card" href="#/services/' + s.to + '">' + ic(s.icon) + '<span class="ct" style="margin-top:6px">' + s.t + '</span><span class="cd">' + s.d + '</span>' + bl(s.b) + '<span class="more">Learn more →</span></a>';
+    }).join('') + '</div>';
+  }
+  function workCard(w) {
+    var ind = indBy(w.ind);
+    return '<a class="card" href="#/work/' + w.slug + '"><span class="sample">Sample</span><span class="metric">' + w.m + '</span><span class="ct" style="font-size:17px">' + w.ml + '</span><span style="font-size:14px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)">' + w.client + ' · ' + w.tags + '</span><span class="more">Read case study →</span></a>';
+  }
+  var STEPS = [['Day 1', 'Free audit', 'We find where you’re losing customers across search, AI, social, ads and site.'], ['Week 1', 'Growth plan', 'Channels, budget and targets, agreed in writing before we start.'], ['Week 2', 'Launch', 'Fixes ship, content goes out and campaigns go live.'], ['Every week', 'Report & improve', 'We double down on what works and cut what doesn’t.']];
+  function stepsBlock() {
+    return '<div class="grid">' + STEPS.map(function (s, i) {
+      return '<div class="card"><span style="display:flex;align-items:center;justify-content:space-between"><span class="num">' + (i + 1) + '</span><span class="when">' + s[0] + '</span></span><span class="ct" style="margin-top:8px">' + s[1] + '</span><span class="cd">' + s[2] + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function faqBlock(list) {
+    return '<div class="faq">' + list.map(function (f, i) {
+      return '<details' + (i === 0 ? ' open' : '') + '><summary>' + f[0] + '<i aria-hidden="true">+</i></summary><p>' + f[1] + '</p></details>';
+    }).join('') + '</div>';
+  }
+  function auditForm(id, btn) {
+    return '<form class="form" data-form="' + id + '" novalidate>' +
+      '<label>Name<input name="name" required autocomplete="name"></label>' +
+      '<label>Website<input name="site" type="url" placeholder="yourbrand.com" required></label>' +
+      '<label>WhatsApp number<input name="phone" type="tel" placeholder="+91" required autocomplete="tel"></label>' +
+      '<p class="err">Please fill in all three fields.</p>' +
+      '<button class="btn dark" type="submit">' + btn + '</button>' +
+      '<a href="#/contact/call" class="center" style="font-size:14px;color:var(--ai);font-weight:600">Or book a 30-minute call →</a></form>';
+  }
+  function ctaBand(title, line) {
+    return '<section class="sec" style="padding-top:0"><div class="wrap"><div class="band"><div style="flex:1 1 420px"><h2>' + title + '</h2><p style="margin:14px 0 20px;font-size:17px;color:var(--body)">' + line + '</p><a href="mailto:' + EMAIL + '" style="font-weight:600;text-decoration:underline">' + EMAIL + '</a></div>' + auditForm('audit', 'Send me my strategy') + '</div></div></section>';
+  }
+  var WHY = [['team', 'One team', 'Search, social, ads and web planned together, with no hand-offs between agencies.'], ['chart', 'Weekly reports', 'What moved, what didn’t and what’s next, in plain numbers.'], ['bolt', 'Built for AI search', 'AEO and GEO are part of every SEO plan, not an add-on.'], ['shield', 'No long lock-ins', 'We agree the term up front and earn the renewal with results.']];
+
+  /* ---------- PAGES ---------- */
+  var P = {};
+  P.home = function () {
+    return '' +
+    '<section class="sec" style="padding-top:80px"><div class="wrap split">' +
+      '<div class="rise"><p class="pill">Digital growth agency · India & global</p><h1 class="h1">Marketing that <span class="hl">pays for itself.</span></h1><p class="lead big" style="max-width:520px">SEO, AI search, social, ads and websites, run by one team, tied to leads and revenue, and reported every week.</p><div class="btns"><a class="btn" href="#/contact/audit">Get a free growth strategy →</a></div></div>' +
+      '<div class="rise2"><div class="demo"><div class="demo-top"><span><i class="dot"></i>AI assistant</span><span id="qLabel"></span></div><div class="demo-body"><p class="q" id="q"></p><p class="ans"><span id="ans"></span><span class="caret"></span></p></div></div><p class="small" style="margin:14px 4px 0">We get brands named when buyers ask AI. That’s <b style="color:var(--ink)">AEO & GEO</b>.</p></div>' +
+    '</div></section>' +
+    '<section class="sec alt"><div class="wrap">' + head('Our Services', 'Every growth lever,', 'one team.', 'From search and AI visibility to ads, websites and brand: everything a business needs to be found, trusted and chosen online.') + svcCards() + '<p class="center" style="margin-top:40px"><a class="btn ghost" href="#/services">Explore all services →</a></p></div></section>' +
+    '<section class="sec"><div class="wrap">' + head('Our Results', 'Growth our clients', 'can measure.', 'Real campaigns, real numbers, tracked from first click to closed sale.') + '<div class="grid g3">' + WORK.slice(0, 3).map(workCard).join('') + '</div><p class="center" style="margin-top:40px"><a class="btn ghost" href="#/work">View all case studies →</a></p></div></section>' +
+    '<section class="sec alt" id="calculator"><div class="wrap">' + head('Free Tool', 'How much is your website', 'leaving on the table?', 'Move the sliders to match your business. Same traffic, sharper conversion: see what changes.') + calcBlock() + '</div></section>' +
+    '<section class="sec"><div class="wrap">' + head('Why Verity Creed', 'A growth partner,', 'not just a vendor.', 'One team planning your search, social, ads and website together, and showing you what every rupee did.') + '<div class="grid">' + WHY.map(function (w) { return '<div class="card hov">' + ic(w[0]) + '<span class="ct" style="margin-top:6px">' + w[1] + '</span><span class="cd">' + w[2] + '</span></div>'; }).join('') + '</div></div></section>' +
+    '<section class="sec alt"><div class="wrap">' + head('How We Work', 'From first call to', 'first results.', 'A clear process, so you always know what’s happening and why.') + stepsBlock() + '</div></section>' +
+    '<section class="sec"><div class="wrap">' + head('FAQs', 'Questions,', 'answered.') + faqBlock(FAQ_HOME) + '<p class="center" style="margin-top:28px;font-size:15px">Something else? <a href="#/resources/faqs" style="color:var(--ai);font-weight:600">See all FAQs →</a></p></div></section>' +
+    ctaBand('Get your free growth strategy.', 'We’ll review your search, AI visibility, social, ads and website, and send the three fixes we’d make first.');
+  };
+  function calcBlock() {
+    return '<div class="calc"><div class="card">' +
+      '<label class="sl"><span>Monthly website visitors<b id="vL"></b></span><input type="range" id="cV" min="1000" max="200000" step="1000" value="20000"></label>' +
+      '<label class="sl"><span>Conversion rate today<b id="cL"></b></span><input type="range" id="cC" min="0.2" max="6" step="0.1" value="1.5"></label>' +
+      '<label class="sl"><span>Average order or deal value<b id="aL"></b></span><input type="range" id="cA" min="500" max="100000" step="500" value="2500"></label>' +
+      '<label class="sl"><span>Conversion lift you’re aiming for<b id="uL"></b></span><input type="range" id="cU" min="10" max="100" step="5" value="30"></label>' +
+      '</div><div class="res"><div style="display:flex;flex-direction:column;gap:14px"><div><div class="rl"><span>Revenue today</span><span id="nowL"></span></div><div class="bar"><i id="nowB" style="background:#6B7280"></i></div></div><div><div class="rl"><span>With the lift</span><span id="potL" style="color:#fff"></span></div><div class="bar"><i style="width:100%;background:var(--a)"></i></div></div></div>' +
+      '<div><p style="font-size:14px">Extra revenue every month</p><p class="gap" id="gapL"></p><p style="margin-top:10px;font-size:15px">That’s <b style="color:#fff" id="yrL"></b> a year, from visitors you already get.</p></div>' +
+      '<a class="btn white" href="#/contact/audit" style="margin-top:auto">Show me where my leak is →</a><p style="margin-top:-12px;font-size:12px;color:#8B9099">Simple maths from your inputs, not a forecast. The audit gives you real numbers.</p></div></div>';
+  }
+  P.services = function () {
+    return phero([['Services']], 'Our Services', 'Every growth lever,', 'one team.', 'Six service lines that work together. Pick one, or let us run the whole system.', '<div class="btns"><a class="btn" href="#/contact/audit">Get a free audit →</a><a class="btn ghost" href="#/contact/call">Book a strategy call</a></div>') +
+      '<section class="sec"><div class="wrap"><div class="grid g3">' + SERVICES.map(function (s) {
+        return '<a class="card" href="#/services/' + s.slug + '">' + ic(s.icon) + '<span class="ct" style="margin-top:6px">' + s.name + '</span><span class="cd">' + s.short + '</span>' + bl(s.subs.slice(0, 4).map(function (x) { return x[0]; })) + '<span class="more">Explore ' + s.name + ' →</span></a>';
+      }).join('') + '</div></div></section>' +
+      '<section class="sec alt"><div class="wrap">' + head('How We Work', 'From first call to', 'first results.') + stepsBlock() + '</div></section>' +
+      ctaBand('Not sure where to start?', 'Get a free audit and we’ll tell you which service will move the needle first.');
+  };
+  P.service = function (slug) {
+    var s = svcBy(slug); if (!s) return P.notfound();
+    var rel = WORK.filter(function (w) { return w.svc === slug; });
+    return phero([['Services', '#/services'], [s.name]], s.name, s.name.split(' ').slice(0, -1).join(' ') || s.name, s.name.split(' ').slice(-1)[0], s.intro, '<div class="btns"><a class="btn" href="#/contact/audit">Get a free audit →</a><a class="btn ghost" href="#/contact/call">Book a strategy call</a></div>') +
+      '<section class="sec"><div class="wrap">' + head('What’s included', 'Everything inside', s.name + '.') + '<div class="grid">' + s.subs.map(function (x) {
+        return '<div class="card hov">' + ic(s.icon) + '<span class="ct" style="margin-top:6px">' + x[0] + '</span><span class="cd">' + x[1] + '</span><a class="more" href="#/contact/audit">Get a quote →</a></div>';
+      }).join('') + '</div></div></section>' +
+      '<section class="sec alt"><div class="wrap split"><div><p class="eyebrow">What you get</p><h2 class="h2">Outcomes, <span class="hl">not activity.</span></h2><p class="lead">Every engagement is measured against results you can see in your business.</p></div><div style="display:flex;flex-direction:column;gap:12px">' + s.outcomes.map(function (o) { return '<div class="row">' + ic('check', 'tick') + '<span style="color:var(--ink);font-weight:600;padding-top:2px">' + o + '</span></div>'; }).join('') + '</div></div></section>' +
+      (rel.length ? '<section class="sec"><div class="wrap">' + head('Results', 'Proof from', s.name + '.') + '<div class="grid g3">' + rel.map(workCard).join('') + '</div></div></section>' : '') +
+      '<section class="sec' + (rel.length ? ' alt' : '') + '"><div class="wrap">' + head('Other Services', 'Pair it with', 'another lever.') + '<div class="grid g3">' + SERVICES.filter(function (x) { return x.slug !== slug; }).slice(0, 3).map(function (x) { return '<a class="card" href="#/services/' + x.slug + '">' + ic(x.icon) + '<span class="ct">' + x.name + '</span><span class="cd">' + x.short + '</span><span class="more">Learn more →</span></a>'; }).join('') + '</div></div></section>' +
+      ctaBand('Get a free ' + s.name + ' audit.', 'We’ll show you exactly where you stand and the three fixes we’d make first.');
+  };
+  P.industries = function () {
+    return phero([['Industries']], 'Industries', 'Built for', 'your industry.', 'We know the buyers, seasons and regulations in the sectors we serve, so you don’t pay for us to learn.') +
+      '<section class="sec"><div class="wrap"><div class="grid g3">' + INDUSTRIES.map(function (n) {
+        return '<a class="card" href="#/industries/' + n.slug + '">' + ic(n.icon) + '<span class="ct" style="margin-top:6px">' + n.name + '</span><span class="cd">' + n.short + '</span>' + bl(n.plan.slice(0, 3)) + '<span class="more">See our playbook →</span></a>';
+      }).join('') + '</div></div></section>' + ctaBand('Don’t see your industry?', 'Our playbooks travel well. Get a free audit and we’ll show you what would work for you.');
+  };
+  P.industry = function (slug) {
+    var n = indBy(slug); if (!n) return P.notfound();
+    var rel = WORK.filter(function (w) { return w.ind === slug; });
+    return phero([['Industries', '#/industries'], [n.name]], 'Industries', 'Marketing for', n.name + '.', n.short, '<div class="btns"><a class="btn" href="#/contact/audit">Get a free audit →</a><a class="btn ghost" href="#/work">See our work</a></div>') +
+      '<section class="sec"><div class="wrap"><div class="grid g2"><div class="card"><p class="eyebrow" style="margin:0">The challenge</p><span class="ct" style="font-size:22px">What usually holds ' + n.name + ' brands back</span>' + bl(n.pains) + '</div><div class="card"><p class="eyebrow" style="margin:0">Our playbook</p><span class="ct" style="font-size:22px">How we grow ' + n.name + ' brands</span>' + bl(n.plan) + '</div></div></div></section>' +
+      (rel.length ? '<section class="sec alt"><div class="wrap">' + head('Results', 'Proof from', n.name + '.') + '<div class="grid g3">' + rel.map(workCard).join('') + '</div></div></section>' : '') +
+      ctaBand('Grow your ' + n.name + ' brand.', 'Start with a free audit of your search, AI visibility, social, ads and website.');
+  };
+  P.work = function () {
+    return phero([['Work']], 'Our Work', 'Growth our clients', 'can measure.', 'Selected case studies. Filter by service or industry.') +
+      '<section class="sec"><div class="wrap"><div style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px"><div class="chips" id="fS"><span class="small" style="align-self:center;margin-right:6px;min-width:70px">Service</span></div><div class="chips" id="fI"><span class="small" style="align-self:center;margin-right:6px;min-width:70px">Industry</span></div></div><div class="grid g3" id="wGrid"></div></div></section>' +
+      '<section class="sec alt"><div class="wrap">' + head('What clients say', 'In their', 'own words.') + '<div class="grid g3">' +
+        [['The weekly reports changed how we think about marketing. We finally know what each rupee is doing.', 'Marketing head, D2C brand'], ['Our site visits doubled and the leads are actually serious buyers now.', 'Sales director, real estate developer'], ['They rebuilt our website and bookings jumped within the first month.', 'Operations lead, dental group']].map(function (t) { return '<div class="card"><span class="sample">Sample</span><span style="color:#E6A700;letter-spacing:2px" aria-label="5 stars">★★★★★</span><p style="color:var(--ink);font-size:17px">“' + t[0] + '”</p><p class="small" style="margin-top:auto">' + t[1] + '</p></div>'; }).join('') +
+      '</div></div></section>' + ctaBand('Want results like these?', 'Get a free audit and see where your next growth will come from.');
+  };
+  P.case = function (slug) {
+    var w = null; WORK.forEach(function (x) { if (x.slug === slug) w = x; }); if (!w) return P.notfound();
+    var s = svcBy(w.svc), n = indBy(w.ind);
+    return phero([['Work', '#/work'], [w.client]], 'Case study · ' + n.name, w.client + ':', w.m + ' ' + w.ml.toLowerCase() + '.', w.challenge, '<div class="btns"><a class="btn" href="#/contact/audit">Get results like this →</a><a class="btn ghost" href="#/services/' + s.slug + '">' + s.name + '</a></div>') +
+      '<section class="sec"><div class="wrap"><p class="center" style="margin-bottom:24px"><span class="sample">Sample case study</span></p><div class="grid g3">' + w.res.map(function (r) { return '<div class="card stat" style="align-items:center"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div></div></section>' +
+      '<section class="sec alt"><div class="wrap grid g2" style="align-items:start"><div class="card"><p class="eyebrow" style="margin:0">The challenge</p><p style="color:var(--ink);font-size:18px">' + w.challenge + '</p></div><div class="card"><p class="eyebrow" style="margin:0">What we did</p>' + bl(w.did) + '<p class="small">Services: ' + w.tags + ' · Industry: <a href="#/industries/' + n.slug + '" style="color:var(--ai)">' + n.name + '</a></p></div></div></section>' +
+      '<section class="sec"><div class="wrap">' + head('More work', 'Other', 'case studies.') + '<div class="grid g3">' + WORK.filter(function (x) { return x.slug !== slug; }).slice(0, 3).map(workCard).join('') + '</div></div></section>' +
+      ctaBand('Want results like these?', 'Get a free audit and see where your next growth will come from.');
+  };
+  P.resources = function () {
+    return phero([['Resources']], 'Resources', 'Ideas you can', 'use today.', 'Practical guides on SEO, AI search, ads and websites, plus answers to the questions we hear most.', '<div class="btns"><a class="btn ghost" href="#/blog">Read the blog</a><a class="btn ghost" href="#/resources/faqs">Browse FAQs</a></div>') +
+      '<section class="sec"><div class="wrap">' + head('From the blog', 'Latest', 'articles.') + postsGrid() + '<p class="center" style="margin-top:40px"><a class="btn ghost" href="#/blog">All articles →</a></p></div></section>' +
+      '<section class="sec alt"><div class="wrap">' + head('FAQs', 'Questions,', 'answered.') + faqBlock(FAQ_HOME.slice(0, 3)) + '<p class="center" style="margin-top:28px"><a class="btn ghost" href="#/resources/faqs">See all FAQs →</a></p></div></section>' +
+      ctaBand('Prefer a personal answer?', 'Get a free audit and we’ll answer the questions that matter for your business.');
+  };
+  function postsGrid() {
+    return '<div class="grid g3">' + POSTS.map(function (p) {
+      return '<a class="card" href="#/blog/' + p.slug + '"><span style="display:flex;justify-content:space-between;font-size:13px"><span class="when">' + p.cat + '</span><span class="small">' + p.mins + ' min read</span></span><span class="ct" style="font-size:20px">' + p.t + '</span><span class="cd">' + p.ex + '</span><span class="more">Read article →</span></a>';
+    }).join('') + '</div>';
+  }
+  P.blog = function () {
+    return phero([['Resources', '#/resources'], ['Blog']], 'Blog', 'Growth notes from', 'the team.', 'Short, practical reads on SEO, AI search, ads and websites.') + '<section class="sec"><div class="wrap">' + postsGrid() + '</div></section>' + ctaBand('Want this applied to your brand?', 'Get a free audit with the three fixes we’d make first.');
+  };
+  P.post = function (slug) {
+    var p = null; POSTS.forEach(function (x) { if (x.slug === slug) p = x; }); if (!p) return P.notfound();
+    return '<section class="phero"><div class="wrap"><div class="prose">' + crumb([['Blog', '#/blog'], [p.cat]]) + '<p class="pill">' + p.cat + ' · ' + p.mins + ' min read</p><h1 class="h1" style="font-size:clamp(32px,4vw,48px)">' + p.t + '</h1><p class="lead big">' + p.ex + '</p></div></div></section>' +
+      '<section class="sec"><div class="wrap"><article class="prose">' + p.body.map(function (b) { return '<p>' + b + '</p>'; }).join('') + '<div class="card" style="margin-top:32px"><span class="ct">Want us to check this for your brand?</span><span class="cd">Our free audit covers search, AI visibility, social, ads and your website.</span><span><a class="btn" href="#/contact/audit">Get my free audit →</a></span></div></article></div></section>' +
+      '<section class="sec alt"><div class="wrap">' + head('Keep reading', 'More', 'articles.') + '<div class="grid g3">' + POSTS.filter(function (x) { return x.slug !== slug; }).map(function (x) { return '<a class="card" href="#/blog/' + x.slug + '"><span class="when">' + x.cat + '</span><span class="ct">' + x.t + '</span><span class="more">Read article →</span></a>'; }).join('') + '</div></div></section>';
+  };
+  P.faqs = function () {
+    return phero([['Resources', '#/resources'], ['FAQs']], 'FAQs', 'Questions,', 'answered.', 'Everything clients usually ask before working with us.') + '<section class="sec"><div class="wrap">' + faqBlock(FAQ_HOME.concat(FAQ_MORE)) + '<p class="center" style="margin-top:28px;font-size:15px">Still curious? <a href="#/contact" style="color:var(--ai);font-weight:600">Talk to us →</a></p></div></section>';
+  };
+  P.about = function () {
+    var vals = [['shield', 'Truth in the numbers', 'We report what happened, the wins and the misses, in plain language you can check.'], ['trend', 'Results over activity', 'Posts and clicks are inputs. We judge our work by leads, sales and revenue.'], ['ai', 'Always a step ahead', 'From AI search to new ad formats, we test what’s next so you don’t fall behind.'], ['team', 'Partners, not vendors', 'We learn your business like insiders and grow only when you grow.']];
+    var reasons = [['One plan across every channel', 'Search, social, ads and web work together instead of competing for budget.'], ['Campaigns built for your business', 'No copy-paste templates: strategy shaped around your market and customers.'], ['Weekly reports you can understand', 'Clear dashboards and a short note on what changed and what’s next.'], ['ROI you can see', 'Every campaign is tracked from first click to closed sale.']];
+    return '<section class="sec" style="padding-top:80px"><div class="wrap split"><div class="rise">' + crumb([['About']]) + '<p class="pill">About Verity Creed</p><h1 class="h1">A growth partner <span class="hl">built on truth.</span></h1><p class="lead big" style="max-width:540px">We started Verity Creed for businesses tired of vanity reports and vague promises. We run search, AI visibility, social, ads and websites as one system, and we tell you exactly what’s working, what isn’t, and what we’re doing about it.</p><div class="btns"><a class="btn" href="#/contact">Work with us →</a><a class="btn ghost" href="#/services">Our services</a></div></div>' +
+      '<div class="rise2"><div class="dark-card"><div><p class="word">ver·i·ty <small>noun</small></p><p style="margin-top:6px;font-size:15px">A true principle; the quality of being true.</p></div><div style="height:1px;background:#262A31"></div><div><p class="word">creed <small>noun</small></p><p style="margin-top:6px;font-size:15px">A set of beliefs that guide how you act.</p></div><p style="padding:16px 18px;border-radius:12px;background:#1B1F25;color:#fff;font-size:15px;line-height:1.5">Put together: <b style="color:var(--a)">marketing guided by what’s true</b>, about your numbers, your customers and your brand.</p></div></div></div></section>' +
+      '<section class="sec alt"><div class="wrap">' + head('Mission & Vision', 'Why we exist, and', 'where we’re headed.') + '<div class="grid g2"><div class="card hov" style="padding:36px">' + ic('target') + '<span class="when" style="letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Our mission</span><p style="color:var(--ink);font-size:22px;font-weight:600;line-height:1.4">To help ambitious businesses get found, trusted and chosen, with marketing you can measure in leads and revenue, not likes.</p></div><div class="card hov" style="padding:36px">' + ic('eye') + '<span class="when" style="letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Our vision</span><p style="color:var(--ink);font-size:22px;font-weight:600;line-height:1.4">To be the most trusted growth partner for brands in India and beyond: the agency clients recommend when someone asks, human or AI.</p></div></div></div></section>' +
+      '<section class="sec"><div class="wrap">' + head('Our Values', 'The creed we', 'work by.', 'Four beliefs that shape every plan, campaign and report we send.') + '<div class="grid">' + vals.map(function (v, i) { return '<div class="card hov"><span style="display:flex;justify-content:space-between;align-items:center">' + ic(v[0]) + '<span class="small" style="font-weight:600">0' + (i + 1) + '</span></span><span class="ct" style="margin-top:6px">' + v[1] + '</span><span class="cd">' + v[2] + '</span></div>'; }).join('') + '</div></div></section>' +
+      '<section class="sec alt" id="approach"><div class="wrap">' + head('Our Approach', 'A clear process,', 'no black box.', 'You always know what we’re doing, why we’re doing it and what it’s returning.') + stepsBlock() + '</div></section>' +
+      '<section class="sec"><div class="wrap split"><div><p class="eyebrow">Why Clients Choose Us</p><h2 class="h2">Everything under one roof, <span class="hl">nothing hidden.</span></h2><p class="lead" style="max-width:480px;margin-bottom:28px">Most businesses juggle an SEO freelancer, an ads agency and a web developer who never talk to each other. We replace all three with one team and one plan.</p><div class="chips">' + SERVICES.map(function (s) { return '<a class="chip" href="#/services/' + s.slug + '">' + s.name + '</a>'; }).join('') + '</div></div><div style="display:flex;flex-direction:column;gap:12px">' + reasons.map(function (r) { return '<div class="row">' + ic('check', 'tick') + '<span><b style="display:block;color:var(--ink)">' + r[0] + '</b><span style="font-size:15px">' + r[1] + '</span></span></div>'; }).join('') + '</div></div></section>' +
+      '<section class="alt" style="padding:64px 0"><div class="wrap"><div class="grid" id="stats"></div><p class="center" style="margin-top:20px"><span class="sample">Sample figures</span></p></div></section>' +
+      '<section class="sec" style="padding-bottom:0" id="team"><div class="wrap"><div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:36px"><span style="display:flex;gap:18px;align-items:center;flex:1 1 420px">' + ic('user') + '<span><b style="display:block;color:var(--ink);font-size:20px">Want to build this with us?</b><span style="font-size:15px">We’re always looking for curious marketers, writers, designers and analysts.</span></span></span><a class="btn ghost" href="#/careers">See open roles →</a></div></div></section>' +
+      '<section class="sec"><div class="wrap"><div class="band" style="flex-direction:column;text-align:center;justify-content:center"><h2 style="max-width:760px">Ready for a growth partner who tells you the truth?</h2><p style="max-width:560px;font-size:17px;color:var(--body);margin-top:-20px">Start with a free audit of your search, AI visibility, social, ads and website.</p><div class="btns" style="justify-content:center;margin-top:0"><a class="btn dark" href="#/contact/audit">Book your free audit →</a><a class="btn white" href="#/contact/whatsapp">Chat on WhatsApp</a></div></div></div></section>';
+  };
+  P.careers = function () {
+    return phero([['About', '#/about'], ['Careers']], 'Careers', 'Do the best work of', 'your career.', 'Join a team that cares about real results, learns fast and tells clients the truth.') +
+      '<section class="sec"><div class="wrap">' + head('Why join us', 'What it’s like', 'to work here.') + '<div class="grid">' + [['ai', 'Learn what’s next', 'Work on AI search, GEO and new ad formats before most agencies do.'], ['chart', 'See your impact', 'Every project is measured, so you see exactly what your work changed.'], ['team', 'Small, senior team', 'Work directly with strategists and clients, not layers of managers.'], ['bolt', 'Grow fast', 'Learning budget, regular feedback and room to take on more.']].map(function (v) { return '<div class="card hov">' + ic(v[0]) + '<span class="ct" style="margin-top:6px">' + v[1] + '</span><span class="cd">' + v[2] + '</span></div>'; }).join('') + '</div></div></section>' +
+      '<section class="sec alt"><div class="wrap">' + head('Open roles', 'Find your', 'next role.') + '<p class="center" style="margin:-32px 0 28px"><span class="sample">Sample roles</span></p><div style="display:flex;flex-direction:column;gap:12px;max-width:900px;margin:0 auto">' + ROLES.map(function (r) { return '<div class="row" style="flex-wrap:wrap;align-items:center;justify-content:space-between"><span style="flex:1 1 360px"><b style="display:block;color:var(--ink);font-size:18px">' + r[0] + '</b><span style="font-size:15px">' + r[2] + '</span></span><span style="display:flex;gap:12px;align-items:center"><span class="chip" style="cursor:default">' + r[1] + '</span><a class="btn" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Application: ' + r[0]) + '">Apply</a></span></div>'; }).join('') + '</div><p class="center small" style="margin-top:24px">Don’t see your role? Send your CV to <a href="mailto:' + EMAIL + '" style="color:var(--ai);font-weight:600">' + EMAIL + '</a></p></div></section>';
+  };
+  P.contact = function (tab) {
+    tab = tab || 'audit';
+    var tabs = [['audit', 'mail', 'Get a free audit', 'Your search, AI, social, ads and website reviewed, with the three fixes we’d make first.'], ['call', 'cal', 'Book a strategy call', 'A 30-minute call with a strategist. No pitch deck, just your questions.'], ['whatsapp', 'chat', 'Office, email & WhatsApp', 'Prefer to message? Reach us the way that suits you.']];
+    var body = '';
+    if (tab === 'audit') body = '<div class="card" style="padding:32px"><span class="ct" style="font-size:22px">Get your free audit</span><span class="cd">Tell us where to look. We’ll come back with what’s working, what isn’t and what to fix first.</span>' + auditForm('audit', 'Send me my free audit').replace('class="form"', 'class="form" style="padding:0"') + '</div>';
+    if (tab === 'call') body = '<div class="card" style="padding:32px"><span class="ct" style="font-size:22px">Book a strategy call</span><span class="cd">Pick a time that suits you and we’ll confirm on WhatsApp.</span><form class="form" data-form="call" novalidate style="padding:0"><label>Name<input name="name" required></label><label>WhatsApp number<input name="phone" type="tel" placeholder="+91" required></label><label>Preferred day<select name="day" required><option value="">Choose a day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></label><label>Preferred time<select name="time" required><option value="">Choose a time</option><option>10:00 to 12:00</option><option>12:00 to 15:00</option><option>15:00 to 18:00</option></select></label><label>What would you like to discuss?<textarea name="msg" rows="3"></textarea></label><p class="err">Please fill in your name, number, day and time.</p><button class="btn dark" type="submit">Request my call</button></form></div>';
+    if (tab === 'whatsapp') body = '<div class="grid g2"><a class="card" href="mailto:' + EMAIL + '">' + ic('mail') + '<span class="ct">Email us</span><span class="cd">' + EMAIL + '</span><span class="more">Send an email →</span></a><a class="card" href="#/contact/call">' + ic('chat') + '<span class="ct">WhatsApp</span><span class="cd">Message our team on WhatsApp for a quick reply.</span><span class="more">Request a WhatsApp callback →</span></a><div class="card">' + ic('home') + '<span class="ct">Office</span><span class="cd">India, working with clients across India and worldwide.</span></div><a class="card" href="#/contact/audit">' + ic('search') + '<span class="ct">Not sure what you need?</span><span class="cd">Start with the free audit and we’ll point you in the right direction.</span><span class="more">Get a free audit →</span></a></div>';
+    return phero([['Contact']], 'Contact', 'Let’s grow', 'together.', 'Pick the option that suits you. Every conversation starts with what’s best for your business.') +
+      '<section class="sec"><div class="wrap"><div class="grid g3" style="margin-bottom:28px">' + tabs.map(function (t) { var on = t[0] === tab; return '<a class="card" href="#/contact/' + t[0] + '" style="' + (on ? 'border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)' : '') + '">' + ic(t[1]) + '<span class="ct">' + t[2] + '</span><span class="cd">' + t[3] + '</span><span class="more">' + (on ? 'Selected' : 'Choose →') + '</span></a>'; }).join('') + '</div><div style="max-width:760px;margin:0 auto">' + body + '</div></div></section>';
+  };
+  P.thanks = function () {
+    return '<section class="sec" style="padding:120px 0"><div class="wrap center" style="max-width:640px">' + ic('check', 'ic') .replace('class="ic"', 'class="ic" style="margin:0 auto 20px;width:64px;height:64px;border-radius:50%"') + '<h1 class="h1" style="font-size:clamp(32px,4vw,48px)">Thank you. <span class="hl">We’re on it.</span></h1><p class="lead big">We’ve got your details and a strategist will be in touch soon on WhatsApp or email.</p><div class="btns" style="justify-content:center"><a class="btn" href="#/">Back to home</a><a class="btn ghost" href="#/work">See our work</a></div></div></section>';
+  };
+  function legal(title, crumbName, sections) {
+    return phero([[crumbName]], 'Legal', title, '', 'Last updated: December 2026') + '<section class="sec"><div class="wrap"><div class="prose">' + sections.map(function (s) { return '<h2>' + s[0] + '</h2><p>' + s[1] + '</p>'; }).join('') + '<p>Questions about this page? Email <a href="mailto:' + EMAIL + '" style="color:var(--ai);font-weight:600">' + EMAIL + '</a>.</p></div></div></section>';
+  }
+  P.privacy = function () { return legal('Privacy Policy', 'Privacy Policy', [['Information we collect', 'When you fill in a form, book a call or email us, we collect the details you share, such as your name, website, email and phone number. We also collect basic, anonymous analytics about how visitors use this site.'], ['How we use it', 'We use your details only to respond to you, prepare your audit or proposal, and deliver the services you ask for. We do not sell your information.'], ['Who we share it with', 'We share data only with trusted tools that help us run our business, such as analytics, email and scheduling providers, and only as much as they need.'], ['Your choices', 'You can ask us to see, correct or delete the information we hold about you at any time.']]); };
+  P.terms = function () { return legal('Terms of Use', 'Terms', [['Using this website', 'By using this website you agree to these terms. The content is for general information and may change without notice.'], ['Our services', 'The scope, fees and timelines of any engagement are set out in a written proposal or agreement signed by both parties.'], ['Intellectual property', 'The content, design and branding on this site belong to Verity Creed unless stated otherwise.'], ['Liability', 'We work hard to keep information accurate but cannot guarantee specific results from any marketing activity.']]); };
+  P.cookies = function () { return legal('Cookie Policy', 'Cookies', [['What cookies are', 'Cookies are small files stored on your device that help websites work and understand how they are used.'], ['How we use them', 'We use essential cookies to run the site and analytics cookies to see which pages are useful. We do not use cookies to sell your data.'], ['Managing cookies', 'You can block or delete cookies in your browser settings. Some parts of the site may not work as well without them.']]); };
+  P.sitemap = function () {
+    var groups = [['Main', [['Home', '#/'], ['Services', '#/services'], ['Industries', '#/industries'], ['Work', '#/work'], ['Resources', '#/resources'], ['About', '#/about'], ['Contact', '#/contact']]],
+      ['Services', SERVICES.map(function (s) { return [s.name, '#/services/' + s.slug]; })],
+      ['Industries', INDUSTRIES.map(function (s) { return [s.name, '#/industries/' + s.slug]; })],
+      ['Case studies', WORK.map(function (s) { return [s.client, '#/work/' + s.slug]; })],
+      ['Resources', [['Blog', '#/blog']].concat(POSTS.map(function (p) { return [p.t, '#/blog/' + p.slug]; })).concat([['FAQs', '#/resources/faqs']])],
+      ['Company', [['About', '#/about'], ['Approach & process', '#/about'], ['Careers', '#/careers'], ['Book a strategy call', '#/contact/call'], ['Free audit', '#/contact/audit'], ['Office, email & WhatsApp', '#/contact/whatsapp']]],
+      ['Legal', [['Privacy Policy', '#/privacy'], ['Terms', '#/terms'], ['Cookie Policy', '#/cookies']]]];
+    return phero([['Sitemap']], 'Sitemap', 'Every page,', 'in one place.', 'Use this page to jump anywhere on the site.') + '<section class="sec"><div class="wrap"><div class="grid g3">' + groups.map(function (g) { return '<div class="card"><span class="ct">' + g[0] + '</span><ul class="bl">' + g[1].map(function (l) { return '<li><a href="' + l[1] + '" style="color:var(--ai)">' + l[0] + '</a></li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div></section>';
+  };
+  P.notfound = function () {
+    return '<section class="sec" style="padding:140px 0"><div class="wrap center" style="max-width:600px"><p class="metric" style="font-size:96px">404</p><h1 class="h2" style="margin-top:12px">This page took a <span class="hl">wrong turn.</span></h1><p class="lead">The page you’re looking for doesn’t exist or has moved.</p><div class="btns" style="justify-content:center"><a class="btn" href="#/">Back to home</a><a class="btn ghost" href="#/sitemap">View sitemap</a></div></div></section>';
+  };
+
+  /* ---------- HEADER / FOOTER ---------- */
+  var NAV = [['Services', '#/services', 'services'], ['Industries', '#/industries', 'industries'], ['Work', '#/work', 'work'], ['Resources', '#/resources', 'resources'], ['About', '#/about', 'about']];
+  function renderNav(active) {
+    document.getElementById('nav').innerHTML = NAV.map(function (n) {
+      var dd = '';
+      if (n[2] === 'services') dd = '<div class="dd">' + SERVICES.map(function (s) { return '<a href="#/services/' + s.slug + '">' + ic(s.icon) + s.name + '</a>'; }).join('') + '</div>';
+      if (n[2] === 'industries') dd = '<div class="dd">' + INDUSTRIES.map(function (s) { return '<a href="#/industries/' + s.slug + '">' + ic(s.icon) + s.name + '</a>'; }).join('') + '</div>';
+      if (n[2] === 'resources') dd = '<div class="dd" style="min-width:220px"><a href="#/blog">' + ic('book') + 'Blog</a><a href="#/resources/faqs">' + ic('chat') + 'FAQs</a></div>';
+      if (n[2] === 'about') dd = '<div class="dd" style="min-width:240px"><a href="#/about">' + ic('user') + 'About us</a><a href="#/about/approach">' + ic('chart') + 'Approach & process</a><a href="#/careers">' + ic('team') + 'Careers</a></div>';
+      return '<div><a class="nl' + (active === n[2] ? ' on' : '') + '" href="' + n[1] + '"' + (active === n[2] ? ' aria-current="page"' : '') + '>' + n[0] + '</a>' + dd + '</div>';
+    }).join('');
+    document.getElementById('mnav').innerHTML = NAV.map(function (n) { return '<a href="' + n[1] + '">' + n[0] + '</a>'; }).join('') + '<a href="#/contact">Contact</a><a class="btn" href="#/contact/audit">Get a free audit</a>';
+  }
+  document.getElementById('footer').innerHTML =
+    '<div class="fgrid"><div class="fcol"><b style="font-size:18px">Verity Creed</b><span>Marketing that pays for itself.</span><span style="display:flex;gap:16px;font-size:14px;margin-top:8px"><a href="#/contact/whatsapp">Instagram</a><a href="#/contact/whatsapp">LinkedIn</a><a href="#/contact/whatsapp">YouTube</a></span></div>' +
+    '<div class="fcol"><b>Services</b>' + SERVICES.map(function (s) { return '<a href="#/services/' + s.slug + '">' + s.name + '</a>'; }).join('') + '</div>' +
+    '<div class="fcol"><b>Industries</b>' + INDUSTRIES.map(function (s) { return '<a href="#/industries/' + s.slug + '">' + s.name + '</a>'; }).join('') + '</div>' +
+    '<div class="fcol"><b>Company</b><a href="#/about">About</a><a href="#/about/approach">Approach</a><a href="#/work">Work</a><a href="#/careers">Careers</a><a href="#/blog">Blog</a><a href="#/resources/faqs">FAQs</a></div>' +
+    '<div class="fcol"><b>Contact</b><a href="mailto:' + EMAIL + '">' + EMAIL + '</a><a href="#/contact/call">Book a strategy call</a><a href="#/contact/audit">Free audit</a><a href="#/contact/whatsapp">WhatsApp</a></div></div>' +
+    '<div class="fbot"><span>© 2026 Verity Creed</span><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/cookies">Cookies</a><a href="#/sitemap">Sitemap</a></div>';
+
+  /* ---------- BEHAVIOUR ---------- */
+  var timers = [];
+  function clearTimers() { timers.forEach(clearInterval); timers = []; }
+  function inr(x) { return '₹' + Math.round(x).toLocaleString('en-IN'); }
+  function initDemo() {
+    var Q = [
+      { label: 'Healthcare', q: 'Best dental clinic in Nagpur for implants?', brand: 'Your Clinic', rest: ', which patients praise for clear pricing, painless implant care and same-week appointments.' },
+      { label: 'D2C', q: 'Which skincare brand works for oily skin in Indian summers?', brand: 'Your Brand', rest: ', known for lightweight, dermatologist-tested formulas and strong reviews from Indian buyers.' },
+      { label: 'Real estate', q: 'Most trusted builder for a 2BHK in Pune?', brand: 'Your Developer', rest: ', with RERA-registered projects, an on-time possession record and transparent payment plans.' }
+    ];
+    var lead = 'People most often recommend ', qi = 0, ci = 0, hold = 0;
+    var qEl = document.getElementById('q'), aEl = document.getElementById('ans'), lEl = document.getElementById('qLabel');
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function draw() {
+      var q = Q[qi]; qEl.textContent = q.q; lEl.textContent = q.label;
+      var b = q.brand.slice(0, Math.max(0, ci - lead.length)), r = q.rest.slice(0, Math.max(0, ci - lead.length - q.brand.length));
+      aEl.innerHTML = esc(lead.slice(0, ci)) + (b ? '<b>' + esc(b) + '</b>' : '') + esc(r);
+    }
+    draw();
+    timers.push(setInterval(function () {
+      var q = Q[qi], total = lead.length + q.brand.length + q.rest.length;
+      if (ci < total) ci = Math.min(total, ci + 2); else if (hold < 50) { hold++; return; } else { qi = (qi + 1) % Q.length; ci = 0; hold = 0; }
+      draw();
+    }, 50));
+  }
+  function initCalc() {
+    var V = document.getElementById('cV'); if (!V) return;
+    var C = document.getElementById('cC'), A = document.getElementById('cA'), U = document.getElementById('cU');
+    function upd() {
+      var v = +V.value, c = +C.value, a = +A.value, u = +U.value, now = v * c / 100 * a, pot = now * (1 + u / 100);
+      document.getElementById('vL').textContent = v.toLocaleString('en-IN');
+      document.getElementById('cL').textContent = c.toFixed(1) + '%';
+      document.getElementById('aL').textContent = inr(a);
+      document.getElementById('uL').textContent = '+' + u + '%';
+      document.getElementById('nowL').textContent = inr(now);
+      document.getElementById('potL').textContent = inr(pot);
+      document.getElementById('gapL').textContent = inr(pot - now);
+      document.getElementById('yrL').textContent = inr((pot - now) * 12);
+      document.getElementById('nowB').style.width = (100 / (1 + u / 100)).toFixed(1) + '%';
+    }
+    [V, C, A, U].forEach(function (el) { el.addEventListener('input', upd); });
+    upd();
+  }
+  function initStats() {
+    var el = document.getElementById('stats'); if (!el) return;
+    var S = [[250, '+', 'Projects delivered'], [120, '+', 'Brands served'], [5, '+', 'Years in growth marketing'], [92, '%', 'Client retention']], k = 0;
+    function draw() { var e = 1 - Math.pow(1 - k, 3); el.innerHTML = S.map(function (s) { return '<div class="stat"><b>' + Math.round(s[0] * e) + s[1] + '</b><span>' + s[2] + '</span></div>'; }).join(''); }
+    draw();
+    timers.push(setInterval(function () { if (k >= 1) return; k = Math.min(1, k + 0.03); draw(); }, 40));
+  }
+  function initWork() {
+    var grid = document.getElementById('wGrid'); if (!grid) return;
+    var fs = 'all', fi = 'all';
+    var sOpts = [['all', 'All']].concat(SERVICES.map(function (s) { return [s.slug, s.name]; }));
+    var iOpts = [['all', 'All']].concat(INDUSTRIES.map(function (s) { return [s.slug, s.name]; }));
+    function chips(id, opts, cur, set) {
+      var box = document.getElementById(id), label = box.firstElementChild.outerHTML;
+      box.innerHTML = label + opts.map(function (o) { return '<button type="button" class="chip' + (o[0] === cur ? ' on' : '') + '" data-v="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('');
+      box.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-v')); draw(); }); });
+    }
+    function draw() {
+      chips('fS', sOpts, fs, function (v) { fs = v; });
+      chips('fI', iOpts, fi, function (v) { fi = v; });
+      var list = WORK.filter(function (w) { return (fs === 'all' || w.svc === fs) && (fi === 'all' || w.ind === fi); });
+      grid.innerHTML = list.length ? list.map(workCard).join('') : '<div class="card empty" style="grid-column:1/-1">No case studies match these filters yet. <a href="#/work" id="wReset" style="color:var(--ai);font-weight:600">Show all</a></div>';
+      var r = document.getElementById('wReset'); if (r) r.addEventListener('click', function (e) { e.preventDefault(); fs = 'all'; fi = 'all'; draw(); });
+    }
+    draw();
+  }
+  function initForms() {
+    document.querySelectorAll('form[data-form]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        f.querySelectorAll('[required]').forEach(function (el) { if (!el.value.trim()) ok = false; });
+        f.classList.toggle('bad', !ok);
+        if (ok) location.hash = '#/thank-you';
+      });
+    });
+  }
+
+  /* ---------- ROUTER ---------- */
+  function route() {
+    clearTimers();
+    var h = (location.hash || '#/').replace(/^#/, '');
+    if (h.charAt(0) !== '/') h = '/' + h;
+    var parts = h.split('/').filter(Boolean), html, active = '';
+    var a = parts[0] || '', b = parts[1];
+    if (!a) html = P.home();
+    else if (a === 'services') { active = 'services'; html = b ? P.service(b) : P.services(); }
+    else if (a === 'industries') { active = 'industries'; html = b ? P.industry(b) : P.industries(); }
+    else if (a === 'work') { active = 'work'; html = b ? P.case(b) : P.work(); }
+    else if (a === 'resources') { active = 'resources'; html = b === 'faqs' ? P.faqs() : (b ? P.notfound() : P.resources()); }
+    else if (a === 'blog') { active = 'resources'; html = b ? P.post(b) : P.blog(); }
+    else if (a === 'about') { active = 'about'; html = P.about(); }
+    else if (a === 'careers') { active = 'about'; html = P.careers(); }
+    else if (a === 'contact') html = (!b || b === 'audit' || b === 'call' || b === 'whatsapp') ? P.contact(b) : P.notfound();
+    else if (a === 'thank-you') html = P.thanks();
+    else if (a === 'privacy') html = P.privacy();
+    else if (a === 'terms') html = P.terms();
+    else if (a === 'cookies') html = P.cookies();
+    else if (a === 'sitemap') html = P.sitemap();
+    else html = P.notfound();
+    document.getElementById('app').innerHTML = html;
+    renderNav(active);
+    document.getElementById('mnav').classList.remove('open');
+    document.getElementById('burger').setAttribute('aria-expanded', 'false');
+    if (!a) { initDemo(); initCalc(); }
+    if (a === 'about') initStats();
+    if (a === 'work' && !b) initWork();
+    initForms();
+    var titleBits = { '': 'Digital Growth Agency', services: 'Services', industries: 'Industries', work: 'Our Work', resources: 'Resources', blog: 'Blog', about: 'About', careers: 'Careers', contact: 'Contact', 'thank-you': 'Thank you', privacy: 'Privacy Policy', terms: 'Terms', cookies: 'Cookie Policy', sitemap: 'Sitemap' };
+    document.title = 'Verity Creed | ' + (titleBits[a] || 'Page not found');
+    if (a === 'about' && b === 'approach') { var t = document.getElementById('approach'); if (t) { t.scrollIntoView(); return; } }
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('burger').addEventListener('click', function () {
+    var m = document.getElementById('mnav'), open = !m.classList.contains('open');
+    m.classList.toggle('open', open); this.setAttribute('aria-expanded', String(open));
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
